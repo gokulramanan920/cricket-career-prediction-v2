@@ -22,3 +22,7 @@ COUNTRY_CODE_MAP = {
 }
 
 REPRESENTATIVE_TEAM_CODES = {"ICC", "Asia", "Afr", "Africa", "World"}
+
+# Statsguru runs-column values meaning the player did not bat
+# (absent = absent hurt/ill, sub = replaced by a substitute)
+DNB_MARKERS = {"DNB", "TDNB", "-", "", "absent", "sub"}

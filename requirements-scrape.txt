@@ -1,0 +1,9 @@
+# Scraping environment (venv, Python 3.12) for data_pipeline/01–04
+# cricguru and cricdata 0.1.0 are kept on the versions the pull was built with
+requests==2.31.0
+beautifulsoup4==4.12.3
+lxml==5.2.1
+pandas==2.2.2
+numpy==1.26.4
+cricguru==2.1.2
+cricdata==0.1.0

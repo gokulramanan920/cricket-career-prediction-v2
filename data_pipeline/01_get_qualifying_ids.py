@@ -7,6 +7,10 @@ import time
 from pathlib import Path
 from config import FORMAT_THRESHOLDS, ICC_FULL_MEMBERS, COUNTRY_CODE_MAP
 
+# Always data_pipeline/data/qualifying_ids, whatever the working directory —
+# 02_bulk_innings_pull.py reads the master pool from there
+QUALIFYING_DIR = Path(__file__).resolve().parent / "data" / "qualifying_ids"
+
 def extract_country_code(cell0_text: str, country_code_map: dict) -> str:
     """
     Extracts ICC full member country code from Statsguru player name cell.
@@ -206,7 +210,7 @@ def build_master_player_pool() -> pd.DataFrame:
     filters to full member nations, and builds a single master pool
     with per-format qualification flags.
     """
-    Path("data/qualifying_ids").mkdir(parents=True, exist_ok=True)
+    QUALIFYING_DIR.mkdir(parents=True, exist_ok=True)
 
     format_dfs = {}
 
@@ -232,7 +236,7 @@ def build_master_player_pool() -> pd.DataFrame:
 
         print(f"  After innings filter ({min_innings}+): {len(df)} players")
         df.to_csv(
-            f"data/qualifying_ids/qualifying_{fmt_name}_ids.csv",
+            QUALIFYING_DIR / f"qualifying_{fmt_name}_ids.csv",
             index=False
         )
         format_dfs[fmt_class] = df
@@ -262,12 +266,10 @@ def build_master_player_pool() -> pd.DataFrame:
     master_df = pd.DataFrame(list(all_ids.values()))
     if master_df.empty:
         print("Master pool is empty — check country code extraction")
-        master_df.to_csv(
-            "data/qualifying_ids/master_player_pool.csv", index=False
-        )
+        master_df.to_csv(QUALIFYING_DIR / "master_player_pool.csv", index=False)
         return master_df
 
-    master_df.to_csv("data/qualifying_ids/master_player_pool.csv", index=False)
+    master_df.to_csv(QUALIFYING_DIR / "master_player_pool.csv", index=False)
 
     print(f"\nMaster pool: {len(master_df)} unique players")
     print(f"  Test only:        "

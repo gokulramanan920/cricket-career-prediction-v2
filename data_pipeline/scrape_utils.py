@@ -5,6 +5,7 @@ import pandas as pd
 import numpy as np
 import time
 import platform
+from config import DNB_MARKERS
 
 ci = CricinfoClient()
 
@@ -71,7 +72,8 @@ def get_player_bio(player_id: str) -> dict:
 def clean_runs_column(df: pd.DataFrame) -> pd.DataFrame:
     """
     Handles all run value edge cases from cricguru:
-      DNB / TDNB / - / ''  → did_not_bat = 1, runs_clean = NaN
+      DNB_MARKERS (DNB / TDNB / - / '' / absent / sub)
+                            → did_not_bat = 1, runs_clean = NaN
       100*                  → not_out = 1,     runs_clean = 100
       0                     → not_out = 0,     runs_clean = 0
 
@@ -83,7 +85,7 @@ def clean_runs_column(df: pd.DataFrame) -> pd.DataFrame:
     runs_raw = df["runs"].astype(str).str.strip()
 
     # Did not bat flag
-    dnb_mask = runs_raw.isin(["DNB", "TDNB", "-", ""])
+    dnb_mask = runs_raw.isin(DNB_MARKERS)
     df["did_not_bat"] = dnb_mask.astype(int)
 
     # Not out flag — any value containing * that isn't DNB
